@@ -119,7 +119,7 @@ func isDocumentationDirectory(lowerBase string) bool {
 }
 
 func isDocumentationDescendant(p string) bool {
-	for _, part := range strings.Split(path.Dir(p), "/") {
+	for part := range strings.SplitSeq(path.Dir(p), "/") {
 		if isDocumentationDirectory(strings.ToLower(part)) {
 			return true
 		}
